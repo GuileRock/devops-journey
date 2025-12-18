@@ -1,0 +1,36 @@
+# --- Parte 1: O Deployment (A Aplicação) ---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meu-nginx-k8s
+spec:
+  replicas: 2                 # Quero DUAS cópias rodando (Alta Disponibilidade!)
+  selector:
+    matchLabels:
+      app: nginx-teste
+  template:
+    metadata:
+      labels:
+        app: nginx-teste
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:latest   # Usaremos a imagem oficial por enquanto
+        ports:
+        - containerPort: 80
+
+---
+# --- Parte 2: O Service (A Rede) ---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meu-nginx-service
+spec:
+  selector:
+    app: nginx-teste          # Este serviço procura pods com esta etiqueta
+  type: NodePort              # Libera uma porta no IP do servidor
+  ports:
+    - port: 80                # Porta interna do serviço
+      targetPort: 80          # Porta do contentor
+      nodePort: 30080         # Porta fixa para acessarmos de fora (30000-32767)
+

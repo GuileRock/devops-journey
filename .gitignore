@@ -1,0 +1,10 @@
+# Ignorar arquivos binários e plugins do Terraform
+**/.terraform/*
+
+# Ignorar arquivos de estado (contém senhas e dados sensíveis!)
+*.tfstate
+*.tfstate.*
+crash.log
+override.tf
+override.tf.json
+.terraform.lock.hcl
